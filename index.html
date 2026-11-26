@@ -88,11 +88,40 @@ html,body{overflow-x:hidden;max-width:100%}
 body{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 @media (max-width:760px){nav{width:calc(100% - 24px);justify-content:space-between;gap:0;padding:6px}nav a{font-size:.78rem;padding:8px 9px}.hero{padding-top:100px}.hero .card{padding:28px 20px}.badge{font-size:.72rem;padding:6px 12px}.btn{padding:12px 22px}}
 @media (max-width:380px){nav a{font-size:.72rem;padding:8px 6px}}
+
+.rate-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;font-size:.85rem;color:var(--muted)}
+.rate-row .st{color:var(--b2);letter-spacing:2px;font-size:1rem}
+.rate-row b{color:var(--text)}
+.likebtn,.rbtn{font:inherit;font-size:.85rem;color:var(--text);cursor:pointer;border:1px solid var(--line);background:var(--glass2);border-radius:99px;padding:6px 14px;transition:.25s;text-decoration:none}
+.likebtn:hover,.rbtn:hover{transform:translateY(-2px)}
+.likebtn.on{background:linear-gradient(120deg,#ff5e8a,var(--b2));color:#fff;border-color:transparent}
+.rev-wrap{display:grid;gap:20px;grid-template-columns:minmax(260px,380px) 1fr;align-items:start}
+@media (max-width:820px){.rev-wrap{grid-template-columns:1fr}}
+.rev-form{padding:24px;display:grid;gap:12px}
+.rev-form label{font-size:.85rem;color:var(--muted)}
+.rev-form select,.rev-form input,.rev-form textarea{width:100%;font:inherit;color:var(--text);background:var(--glass2);border:1px solid var(--line);border-radius:14px;padding:11px 14px;outline:none}
+.rev-form select option{color:#14142b}
+.rev-form textarea{min-height:96px;resize:vertical}
+.rev-form input:focus,.rev-form textarea:focus,.rev-form select:focus{border-color:var(--acc)}
+.pick{display:flex;gap:4px}
+.pick button{font-size:2rem;line-height:1;background:none;border:0;cursor:pointer;color:var(--muted);opacity:.5;padding:0 2px;transition:.15s}
+.pick button.on{color:var(--b2);opacity:1}
+.pick button:hover{transform:scale(1.15)}
+.rev-msg{font-size:.85rem;min-height:1.2em;color:var(--muted)}
+.rev-list{display:grid;gap:14px}
+.rev-card{padding:18px 20px}
+.rev-card .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+.rev-card .top b{color:var(--text);font-size:1rem}
+.rev-card .st{color:var(--b2);letter-spacing:2px}
+.rev-card p{margin-top:8px;overflow-wrap:anywhere}
+.rev-filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.rev-filter button{font:inherit;font-size:.8rem;color:var(--text);cursor:pointer;border:1px solid var(--line);background:var(--glass);border-radius:99px;padding:6px 14px}
+.rev-filter button.on{background:linear-gradient(120deg,var(--b1),var(--b2));color:#03150f;border-color:transparent}
 </style>
 </head>
 <body>
 <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div id="glow"></div><canvas id="stars"></canvas>
-<nav class="glass"><a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#work">Work</a><a href="#contact">Contact</a></nav>
+<nav class="glass"><a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#work">Work</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></nav>
 
 <section id="home" class="hero">
   <div class="glass card rv hero-grid">
@@ -125,9 +154,29 @@ body{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 <section id="work">
   <h2 class="rv">Selected <span class="grad">work</span></h2>
   <div class="grid">
-    <div class="glass item proj rv" data-tilt><div class="thumb mock"><div class="win"><div class="dots"><i></i><i></i><i></i></div><b>📚 Learning Hub</b><span>Subject-wise MCQs · Virtual University</span><div class="ln"></div><div class="ln s"></div></div></div><div class="body"><h3>Learning Hub</h3><p>Subject-wise Mid and Final MCQ practice for Virtual University students, covering 43 subjects.</p><div class="chips"><span>MCQs</span><span>Virtual University</span></div><a class="btn p visit" href="https://hidden-dawn-fa2d.hamzimalik702.workers.dev" target="_blank" rel="noopener">Visit website ↗</a></div></div>
-    <div class="glass item proj rv" data-tilt><div class="thumb">🌐</div><div class="body"><h3>This Portfolio Website</h3><p>My personal portfolio, built with glassmorphism design and smooth animations.</p><div class="chips"><span>Web</span><span>Animation</span></div></div></div>
-    <div class="glass item proj rv" data-tilt><div class="thumb mock"><div class="win"><div class="dots"><i></i><i></i><i></i></div><b>🏆 WORLD ICONS</b><span>The World Votes. Legends Rise.</span><div class="ln"></div><div class="ln s"></div></div></div><div class="body"><h3>WORLD ICONS</h3><p>A public voting platform where visitors explore and vote for sports legends, world leaders and historical icons.</p><div class="chips"><span>Voting Platform</span><span>Public Polls</span></div><a class="btn p visit" href="https://world-icons-polished-fixed.vercel.app" target="_blank" rel="noopener">Visit website ↗</a></div></div>
+    <div class="glass item proj rv" data-tilt><div class="thumb mock"><div class="win"><div class="dots"><i></i><i></i><i></i></div><b>📚 Learning Hub</b><span>Subject-wise MCQs · Virtual University</span><div class="ln"></div><div class="ln s"></div></div></div><div class="body"><h3>Learning Hub</h3><p>Subject-wise Mid and Final MCQ practice for Virtual University students, covering 43 subjects.</p><div class="chips"><span>MCQs</span><span>Virtual University</span></div><div class="rate-row"><span class="st" data-stars="learning-hub">☆☆☆☆☆</span><span data-avg="learning-hub">No ratings yet</span><button class="likebtn" data-like="learning-hub" type="button">🤍 <span data-likes="learning-hub">0</span></button><a class="rbtn" href="#reviews" data-rate="learning-hub">⭐ Rate</a></div><a class="btn p visit" href="https://hidden-dawn-fa2d.hamzimalik702.workers.dev" target="_blank" rel="noopener">Visit website ↗</a></div></div>
+    <div class="glass item proj rv" data-tilt><div class="thumb">🌐</div><div class="body"><h3>This Portfolio Website</h3><p>My personal portfolio, built with glassmorphism design and smooth animations.</p><div class="chips"><span>Web</span><span>Animation</span></div><div class="rate-row"><span class="st" data-stars="portfolio">☆☆☆☆☆</span><span data-avg="portfolio">No ratings yet</span><button class="likebtn" data-like="portfolio" type="button">🤍 <span data-likes="portfolio">0</span></button><a class="rbtn" href="#reviews" data-rate="portfolio">⭐ Rate</a></div></div></div>
+    <div class="glass item proj rv" data-tilt><div class="thumb mock"><div class="win"><div class="dots"><i></i><i></i><i></i></div><b>🏆 WORLD ICONS</b><span>The World Votes. Legends Rise.</span><div class="ln"></div><div class="ln s"></div></div></div><div class="body"><h3>WORLD ICONS</h3><p>A public voting platform where visitors explore and vote for sports legends, world leaders and historical icons.</p><div class="chips"><span>Voting Platform</span><span>Public Polls</span></div><div class="rate-row"><span class="st" data-stars="world-icons">☆☆☆☆☆</span><span data-avg="world-icons">No ratings yet</span><button class="likebtn" data-like="world-icons" type="button">🤍 <span data-likes="world-icons">0</span></button><a class="rbtn" href="#reviews" data-rate="world-icons">⭐ Rate</a></div><a class="btn p visit" href="https://world-icons-polished-fixed.vercel.app" target="_blank" rel="noopener">Visit website ↗</a></div></div>
+  </div>
+</section>
+
+<section id="reviews">
+  <h2 class="rv">Reviews &amp; <span class="grad">ratings</span></h2>
+  <p class="rv" style="color:var(--muted);margin:-14px 0 24px">Visited a project? Leave a star rating and a short review. It really helps!</p>
+  <div class="rev-wrap">
+    <form class="glass rev-form rv" id="revForm" novalidate>
+      <div><label for="rvProj">Project</label>
+        <select id="rvProj"><option value="learning-hub">Learning Hub</option><option value="world-icons">WORLD ICONS</option><option value="portfolio">This Portfolio</option></select></div>
+      <div><label>Your rating</label><div class="pick" id="rvPick" role="radiogroup" aria-label="Rating"></div></div>
+      <div><label for="rvName">Your name</label><input id="rvName" maxlength="40" placeholder="e.g. Ali"></div>
+      <div><label for="rvText">Your review</label><textarea id="rvText" maxlength="300" placeholder="What did you like?"></textarea></div>
+      <button class="btn p" type="submit" style="border:0;cursor:pointer;font:inherit">Submit review</button>
+      <div class="rev-msg" id="rvMsg" role="status"></div>
+    </form>
+    <div class="rv">
+      <div class="rev-filter" id="rvFilter"></div>
+      <div class="rev-list" id="rvList"></div>
+    </div>
   </div>
 </section>
 
@@ -165,6 +214,79 @@ var cols=['#00c9a7','#ffb020','#8b5cff'];
 var N=innerWidth<760?30:60,run=!matchMedia("(prefers-reduced-motion:reduce)").matches;for(var i=0;i<N;i++)P.push({x:Math.random()*2000,y:Math.random()*1200,r:Math.random()*2+.6,s:Math.random()*.4+.1,c:cols[i%3],o:Math.random()*.6+.2});
 document.addEventListener("visibilitychange",function(){run=!document.hidden&&!matchMedia("(prefers-reduced-motion:reduce)").matches;if(run&&!busy)f()});
 var busy=false;function f(){if(!run){busy=false;return}busy=true;x.clearRect(0,0,W,H);P.forEach(function(p){p.y-=p.s;p.x+=Math.sin(p.y/60)*.3;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}x.globalAlpha=p.o;x.fillStyle=p.c;x.beginPath();x.arc(p.x%W,p.y,p.r,0,6.3);x.fill()});requestAnimationFrame(f)}if(run)f();})();
+</script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+(function(){
+/* ===== PASTE YOUR FIREBASE CONFIG HERE (Project settings > Your apps > Web app) ===== */
+var CFG={apiKey:"AIzaSyBXYCtv-eyHxHX85eKygqvimnaqVfw63GA",authDomain:"malik-hamza-portfolio.firebaseapp.com",projectId:"malik-hamza-portfolio",appId:"1:691862911106:web:79a5e01ddbc15468c81c9b"};
+/* ================================================================================= */
+var NAMES={'learning-hub':'Learning Hub','world-icons':'WORLD ICONS','portfolio':'This Portfolio'};
+var configured=CFG.apiKey.indexOf('PASTE')<0&&window.firebase;
+var $=function(i){return document.getElementById(i)};
+var msg=$('rvMsg'),list=$('rvList'),pick=$('rvPick'),filt=$('rvFilter'),form=$('revForm');
+var rating=0,reviews=[],likes={},filter='all',db=null;
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function stars(n){var r=Math.round(n),o='';for(var i=1;i<=5;i++)o+=i<=r?'★':'☆';return o}
+
+for(var i=1;i<=5;i++){(function(i){var b=document.createElement('button');b.type='button';b.textContent='★';b.setAttribute('aria-label',i+' star'+(i>1?'s':''));
+b.onclick=function(){rating=i;[].forEach.call(pick.children,function(x,j){x.classList.toggle('on',j<i)})};pick.appendChild(b)})(i)}
+
+['all'].concat(Object.keys(NAMES)).forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent=k==='all'?'All':NAMES[k];
+if(k==='all')b.className='on';b.onclick=function(){filter=k;[].forEach.call(filt.children,function(x){x.classList.remove('on')});b.classList.add('on');paint()};filt.appendChild(b)});
+
+document.querySelectorAll('[data-rate]').forEach(function(a){a.addEventListener('click',function(){$('rvProj').value=a.dataset.rate})});
+
+function paint(){
+ var st={};Object.keys(NAMES).forEach(function(k){st[k]={n:0,t:0}});
+ reviews.forEach(function(r){if(st[r.project]){st[r.project].n++;st[r.project].t+=r.rating}});
+ Object.keys(NAMES).forEach(function(k){
+  var s=st[k],avg=s.n?s.t/s.n:0;
+  document.querySelectorAll('[data-stars="'+k+'"]').forEach(function(e){e.textContent=stars(avg)});
+  document.querySelectorAll('[data-avg="'+k+'"]').forEach(function(e){e.innerHTML=s.n?'<b>'+avg.toFixed(1)+'</b> ('+s.n+' review'+(s.n>1?'s':'')+')':'No ratings yet'});
+  document.querySelectorAll('[data-likes="'+k+'"]').forEach(function(e){e.textContent=likes[k]||0});
+  document.querySelectorAll('[data-like="'+k+'"]').forEach(function(b){var on=ls('liked:'+k)==='1';b.classList.toggle('on',on);b.firstChild.nodeValue=on?'❤️ ':'🤍 '});
+ });
+ list.textContent='';
+ var shown=reviews.filter(function(r){return filter==='all'||r.project===filter});
+ if(!shown.length){var p=document.createElement('p');p.style.color='var(--muted)';p.textContent=configured?'No reviews yet. Be the first!':'Reviews will appear here soon.';list.appendChild(p);return}
+ shown.forEach(function(r){
+  var d=document.createElement('div');d.className='glass rev-card';
+  var top=document.createElement('div');top.className='top';
+  var l=document.createElement('span');var nm=document.createElement('b');nm.textContent=r.name;l.appendChild(nm);l.appendChild(document.createTextNode(' · '+(NAMES[r.project]||'')));
+  var rt=document.createElement('span');rt.className='st';rt.textContent=stars(r.rating);
+  top.appendChild(l);top.appendChild(rt);d.appendChild(top);
+  var t=document.createElement('p');t.textContent=r.text;d.appendChild(t);list.appendChild(d)});
+}
+
+if(configured){
+ firebase.initializeApp(CFG);db=firebase.firestore();
+ db.collection('reviews').orderBy('ts','desc').limit(200).onSnapshot(function(q){reviews=q.docs.map(function(d){return d.data()});paint()},function(){msg.textContent='Could not load reviews.'});
+ db.collection('likes').onSnapshot(function(q){q.forEach(function(d){likes[d.id]=d.data().count});paint()});
+}else{
+ msg.textContent='Reviews are not switched on yet.';
+ [].forEach.call(form.elements,function(e){e.disabled=true});
+}
+paint();
+
+document.querySelectorAll('[data-like]').forEach(function(b){b.addEventListener('click',function(){
+ var k=b.dataset.like;if(!db||ls('liked:'+k)==='1')return;
+ ls('liked:'+k,'1');likes[k]=(likes[k]||0)+1;paint();
+ db.collection('likes').doc(k).set({count:firebase.firestore.FieldValue.increment(1)},{merge:true}).catch(function(){})})});
+
+form.addEventListener('submit',function(e){
+ e.preventDefault();if(!db)return;
+ var p=$('rvProj').value,n=$('rvName').value.trim(),t=$('rvText').value.trim();
+ if(!rating){msg.textContent='Please pick a star rating.';return}
+ if(n.length<2){msg.textContent='Please enter your name.';return}
+ if(t.length<3){msg.textContent='Please write a short review.';return}
+ if(ls('rated:'+p)==='1'){msg.textContent='You have already reviewed this project. Thank you!';return}
+ msg.textContent='Sending...';
+ db.collection('reviews').add({project:p,rating:rating,name:n,text:t,ts:firebase.firestore.FieldValue.serverTimestamp()})
+ .then(function(){ls('rated:'+p,'1');msg.textContent='Thank you! Your review is live.';form.reset();rating=0;[].forEach.call(pick.children,function(x){x.classList.remove('on')})})
+ .catch(function(){msg.textContent='Something went wrong. Please try again.'})});
+})();
 </script>
 </body>
 </html>
