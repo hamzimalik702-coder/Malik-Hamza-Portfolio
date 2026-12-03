@@ -118,6 +118,20 @@ body{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 .rev-filter button{font:inherit;font-size:.8rem;color:var(--text);cursor:pointer;border:1px solid var(--line);background:var(--glass);border-radius:99px;padding:6px 14px}
 .rev-filter button.on{background:linear-gradient(120deg,var(--b1),var(--b2));color:#03150f;border-color:transparent}
 </style>
+<style id="a11y-focus">a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:3px}</style>
+<style id="cv-cta-style">
+.cv-cta,.cv-float{--cvbg:#0b1424;position:relative;display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:#fff;font-weight:700;border:2px solid transparent;border-radius:99px;background:linear-gradient(var(--cvbg),var(--cvbg)) padding-box,linear-gradient(90deg,var(--b1),var(--b2),var(--b3),var(--b1)) border-box;background-size:100% 100%,300% 100%;animation:cvflow 3s linear infinite,cvglow 2.4s ease-in-out infinite;transition:transform .3s}
+.cv-cta{padding:12px 28px 12px 20px;font-size:1.02rem}
+.cv-cta small{display:block;font-weight:400;font-size:.72rem;opacity:.85;margin-top:1px}
+.cv-cta:hover,.cv-float:hover{transform:translateY(-4px) scale(1.06)}
+.cv-cta .bulb,.cv-float .bulb{display:inline-block;font-size:1.7rem;line-height:1;transform-origin:50% 0;animation:cvswing 2.2s ease-in-out infinite;filter:drop-shadow(0 0 8px #ffb020)}
+.cv-float{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:9;padding:8px 18px 8px 12px;gap:6px;font-size:.95rem}
+.cv-float .bulb{font-size:1.3rem}
+@keyframes cvflow{from{background-position:0 0,0 0}to{background-position:0 0,300% 0}}
+@keyframes cvglow{0%,100%{box-shadow:0 8px 22px rgba(0,201,167,.35)}50%{box-shadow:0 8px 40px rgba(255,176,32,.75)}}
+@keyframes cvswing{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+@media (max-width:760px){.cv-cta{padding:11px 22px 11px 16px}}
+</style>
 </head>
 <body>
 <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div id="glow"></div><canvas id="stars"></canvas>
@@ -130,7 +144,7 @@ body{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
       <span class="tag glass">✨ Available for new projects</span>
       <h1>Hi, I’m <span class="grad">Malik Hamza</span></h1>
       <div class="type" id="type"></div>
-      <div class="btns"><a class="btn p" href="#work">View my work</a><a class="btn glass" href="#contact">Let’s talk</a></div>
+      <div class="btns"><a class="btn p" href="#work">View my work</a><a class="btn glass" href="#contact">Let’s talk</a><a class="cv-cta" href="resume.html"><span class="bulb" aria-hidden="true">💡</span><span>Open my CV<small>Pull the lamp to switch it on</small></span></a></div>
     </div>
   </div>
 </section>
@@ -185,7 +199,7 @@ body{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
     <h2>Let’s build something <span class="grad">amazing</span></h2>
     <p>Have an idea or project in mind? I’d love to hear about it.</p>
     <div class="btns" style="justify-content:center;margin-top:0"><a class="btn p" href="https://mail.google.com/mail/?view=cm&fs=1&to=mh5593762@gmail.com" target="_blank" rel="noopener">✉️ mh5593762@gmail.com</a><a class="btn wa" href="https://wa.me/923241574987" target="_blank" rel="noopener">💬 Chat on WhatsApp</a></div>
-    <div class="socials"><a href="https://hidden-dawn-fa2d.hamzimalik702.workers.dev" target="_blank" rel="noopener">Learning Hub Web</a><a href="https://www.linkedin.com/in/malik-hamza-690aa0319" target="_blank" rel="noopener">LinkedIn</a><a href="https://linktr.ee/MalikHamza01" target="_blank" rel="noopener">Linktree</a></div>
+    <div class="socials"><a href="https://hidden-dawn-fa2d.hamzimalik702.workers.dev" target="_blank" rel="noopener">Learning Hub Web</a><a href="https://www.linkedin.com/in/malik-hamza-690aa0319" target="_blank" rel="noopener">LinkedIn</a><a href="https://linktr.ee/MalikHamza01" target="_blank" rel="noopener">Linktree</a><a href="resume.html">Resume</a></div>
   </div>
   <footer>© 2026 Malik Hamza. Crafted with glass &amp; light.</footer>
 </section>
@@ -288,5 +302,6 @@ form.addEventListener('submit',function(e){
  .catch(function(){msg.textContent='Something went wrong. Please try again.'})});
 })();
 </script>
+<a class="cv-float" href="resume.html" aria-label="Open my CV"><span class="bulb" aria-hidden="true">💡</span> CV</a>
 </body>
 </html>
